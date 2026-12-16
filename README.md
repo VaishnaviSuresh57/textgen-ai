@@ -2,6 +2,29 @@
 
 A full-stack AI writing assistant with a warm editorial-inspired UI, built with React + Vite, Flask, and the Gemini API.
 
+## Live Demo
+
+**Live Application:** https://textgen-ai.vercel.app
+
+**Backend API:** https://textgen-ai-backend.onrender.com
+
+## Tech Stack
+
+- Frontend: React.js, Vite
+- Backend: Python, Flask
+- AI Integration: Google Gemini API
+- Deployment: Vercel, Render
+
+## Features
+
+- AI-powered general writing
+- Blog and email generation
+- Social media content generation
+- Paragraph generation
+- Text summarization
+- Copy and download generated content
+- Browser-based generation history
+
 ## Features
 
 - General writing, blog, email, social media, paragraph, and summarizer templates
