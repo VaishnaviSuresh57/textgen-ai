@@ -18,21 +18,15 @@ A full-stack AI writing assistant with a warm editorial-inspired UI, built with 
 ## Features
 
 - AI-powered general writing
-- Blog and email generation
+- Blog article and email generation
 - Social media content generation
 - Paragraph generation
 - Text summarization
-- Copy and download generated content
-- Browser-based generation history
-
-## Features
-
-- General writing, blog, email, social media, paragraph, and summarizer templates
 - Tone and length controls
-- Copy and download generated text
+- Copy and download generated content
 - Browser-local generation history
-- Responsive dark UI
-- API key stored only on the backend
+- Responsive editorial-inspired UI
+- API key securely stored on the backend
 
 ## Requirements
 
