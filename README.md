@@ -1,52 +1,93 @@
-# TextGen AI
+# ✍️ TextGen AI
+### AI-Powered Writing Assistant
 
-A full-stack AI writing assistant with a warm editorial-inspired UI, built with React + Vite, Flask, and the Gemini API.
+A full-stack AI writing assistant with a warm editorial-inspired interface, built using React, Flask and the Google Gemini API.
 
-## Live Demo
+<p align="center">
+  <a href="https://textgen-ai.vercel.app/">
+    <img src="https://img.shields.io/badge/Live%20Demo-Visit%20Application-795548?style=for-the-badge" alt="Live Demo">
+  </a>
+</p>
 
-**Live Application:** https://textgen-ai.vercel.app
+<p align="center">
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React">
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask" alt="Flask">
+  <img src="https://img.shields.io/badge/Gemini%20API-8E75B2?style=for-the-badge" alt="Gemini API">
+</p>
 
-**Backend API:** https://textgen-ai-backend.onrender.com
+---
 
-## Tech Stack
+## ✨ Features
 
-- Frontend: React.js, Vite
-- Backend: Python, Flask
-- AI Integration: Google Gemini API
-- Deployment: Vercel, Render
+- ✍️ **AI Writing:** Generate content using natural-language prompts.
+- 📝 **Blog Generation:** Create blog articles and paragraphs.
+- 📧 **Email Generation:** Generate professional emails.
+- 📱 **Social Media Content:** Create engaging social media posts.
+- 📄 **Text Summarization:** Convert lengthy content into concise summaries.
+- 🎛️ **Tone and Length Controls:** Customize generated content.
+- 📋 **Copy and Download:** Save generated content easily.
+- 🕘 **Generation History:** Access previous results using browser-local storage.
+- 📱 **Responsive Interface:** Clean editorial-inspired user experience.
+- 🔐 **Secure API Integration:** API key stored on the backend.
 
-## Features
+## 🛠️ Technology Stack
 
-- AI-powered general writing
-- Blog article and email generation
-- Social media content generation
-- Paragraph generation
-- Text summarization
-- Tone and length controls
-- Copy and download generated content
-- Browser-local generation history
-- Responsive editorial-inspired UI
-- API key securely stored on the backend
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript, CSS |
+| Backend | Python, Flask |
+| AI Integration | Google Gemini API |
+| Storage | Browser localStorage |
+| Deployment | Vercel, Render |
 
-## Requirements
+## 🌐 Live Application
+
+- **Frontend:** https://textgen-ai.vercel.app
+- **Backend API:** https://textgen-ai-backend.onrender.com
+
+## 🏗️ Application Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[React Frontend]
+    B --> C[Flask REST API]
+    C --> D[Google Gemini API]
+    D --> C
+    C --> B
+    B --> E[Generated Content]
+    B --> F[Browser Local Storage]
+```
+
+## 🚀 Installation and Setup
+
+### Prerequisites
 
 - Python 3.10+
 - Node.js 20+
-- A Gemini API key from Google AI Studio
-- GitHub account for deployment
+- Gemini API key
+- Git
 
-## 1. Get a Gemini API key
+### 1. Clone the Repository
 
-1. Open https://aistudio.google.com/
+```bash
+git clone YOUR_TEXTGEN_AI_REPOSITORY_URL
+cd textgen-ai
+```
+
+### 2. Get a Gemini API Key
+
+1. Visit https://aistudio.google.com/
 2. Create an API key.
-3. Check the model and quota available to your project in AI Studio.
-4. Never put the key in frontend code or commit it to GitHub.
+3. Check the model and quota available to your project.
+4. Never expose your API key in frontend code or GitHub.
 
-The default model in this project is `gemini-3.5-flash-lite`. Model availability and free-tier quotas can vary by account and change over time. If this model is unavailable to your project, select an available text-generation model in AI Studio and set `GEMINI_MODEL` accordingly.
+The default configured model is `gemini-3.5-flash-lite`. Model availability and free-tier quotas may vary. If unavailable, configure a supported model through `GEMINI_MODEL`.
 
-## 2. Run the backend locally (Windows PowerShell)
+### 3. Backend Setup (Windows PowerShell)
 
-Open a terminal in the `backend` folder:
+Open a terminal inside the `backend` folder:
 
 ```powershell
 py -m venv .venv
@@ -55,7 +96,7 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Open `backend/.env` and paste your key:
+Configure `backend/.env`:
 
 ```env
 GEMINI_API_KEY=your_real_key_here
@@ -63,17 +104,19 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 FRONTEND_ORIGINS=http://localhost:5173
 ```
 
-Start Flask:
+Start the Flask backend:
 
 ```powershell
 python app.py
 ```
 
-Backend health check: http://localhost:5000/api/health
+Backend health check:
 
-## 3. Run the frontend locally
+`http://localhost:5000/api/health`
 
-Open a second terminal in the `frontend` folder:
+### 4. Frontend Setup
+
+Open another terminal inside the `frontend` folder:
 
 ```powershell
 npm install
@@ -81,76 +124,50 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Open the local URL printed by Vite, usually http://localhost:5173.
+Open the local URL provided by Vite, usually:
 
-The frontend calls `http://localhost:5000`. Keep both terminals running while testing.
+`http://localhost:5173`
 
-## 4. Push the project to GitHub
+The frontend communicates with the Flask backend at `http://localhost:5000` during local development.
 
-From the project root:
+## ☁️ Deployment
 
-```powershell
-git init
-git add .
-git commit -m "Initial TextGen AI project"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/textgen-ai.git
-git push -u origin main
-```
+### Backend – Render
 
-Make sure `.env` files are not committed. The included `.gitignore` files exclude backend secrets.
+- Root Directory: `backend`
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `gunicorn app:app`
 
-## 5. Deploy backend on Render (free tier)
+Configure these environment variables:
 
-1. Sign in at https://render.com/ and create a **New Web Service**.
-2. Connect the GitHub repository.
-3. Set **Root Directory** to `backend`.
-4. Set **Build Command** to `pip install -r requirements.txt`.
-5. Set **Start Command** to `gunicorn app:app`.
-6. Select the Free instance.
-7. Add environment variables:
-   - `GEMINI_API_KEY` = your real Gemini API key
-   - `GEMINI_MODEL` = `gemini-3.5-flash-lite` (or a model available to your project)
-   - `FRONTEND_ORIGINS` = your Vercel frontend URL, e.g. `https://your-app.vercel.app`
-8. Deploy and test `https://YOUR-RENDER-SERVICE.onrender.com/api/health`.
+- `GEMINI_API_KEY`
+- `GEMINI_MODEL`
+- `FRONTEND_ORIGINS`
 
-Render free services can spin down after inactivity and have ephemeral filesystems. This app therefore stores history in browser localStorage rather than relying on a server-side SQLite file.
+### Frontend – Vercel
 
-## 6. Deploy frontend on Vercel
+- Root Directory: `frontend`
+- Framework: Vite
+- Build Command: `npm run build`
+- Output Directory: `dist`
 
-1. Sign in at https://vercel.com/.
-2. Import the same GitHub repository.
-3. Set **Root Directory** to `frontend`.
-4. Framework preset: Vite.
-5. Build command: `npm run build`.
-6. Output directory: `dist`.
-7. Add environment variable:
-   - `VITE_API_BASE_URL` = `https://YOUR-RENDER-SERVICE.onrender.com`
-8. Deploy.
+Configure:
 
-After the Vercel deployment, go back to Render and update `FRONTEND_ORIGINS` to the exact deployed Vercel URL. Redeploy the backend.
+`VITE_API_BASE_URL=https://YOUR-RENDER-SERVICE.onrender.com`
 
-## 7. Final checks
+After deployment, update `FRONTEND_ORIGINS` in Render with your actual Vercel URL.
 
-- Open the Vercel URL.
-- Select a template and enter a prompt.
-- Generate content.
-- Test copy, download, and history.
-- Open Render `/api/health` if the frontend cannot connect.
-- If generation fails, check Render logs and AI Studio model access/quota.
+## 🔌 API Documentation
 
-## Important free-tier notes
+### GET `/api/health`
 
-"Free deployment" does not mean unlimited AI usage. Gemini API has model-specific quotas and eligibility; check the current AI Studio rate-limit page. Render free services may sleep when idle, so the first request can be slow. Vercel Hobby is free for eligible personal projects; check current plan terms and usage limits.
+Returns backend health status and configured model information.
 
-## API
+### POST `/api/generate`
 
-### `GET /api/health`
-Returns backend health and configured model.
+Generate AI-powered content.
 
-### `POST /api/generate`
-
-Request JSON:
+**Example Request:**
 
 ```json
 {
@@ -161,7 +178,7 @@ Request JSON:
 }
 ```
 
-Success response:
+**Example Response:**
 
 ```json
 {
@@ -170,3 +187,31 @@ Success response:
   "model": "gemini-3.5-flash-lite"
 }
 ```
+
+## 🖥️ Application Screenshots
+
+<!-- Add actual application screenshots here -->
+
+## ⚠️ Deployment Notes
+
+- Gemini API usage is subject to model-specific quotas and rate limits.
+- Render free services may spin down after inactivity.
+- Render free filesystems are ephemeral; generation history is maintained in browser localStorage.
+- Keep API keys and environment files out of version control.
+
+## 🔮 Future Enhancements
+
+- Additional writing templates
+- More language support
+- Advanced content customization
+- Improved writing workflows
+
+---
+
+<p align="center">
+  <b>Built with React, Flask and Google Gemini ✨</b>
+</p>
+
+<p align="center">
+  Developed by <b>Vaishnavi S</b>
+</p>
